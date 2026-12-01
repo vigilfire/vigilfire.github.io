@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Sample Trainee Logbook · Vigil Fire</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 16mm; }
+  :root { --ink:#1b1f24; --grey:#5c636b; --line:#d5d9de; --red:#b3261e; --amber:#9a6200; --green:#1e7a3c; }
+  * { box-sizing: border-box; }
+  body { font: 10pt/1.45 "Segoe UI", Arial, sans-serif; color: var(--ink); background:#fff; margin:0; }
+  .page { max-width: 184mm; margin: 0 auto; padding: 10px 16px; }
+  .sample { border:2px dashed var(--red); color:var(--red); padding:8px 12px; font-weight:600; margin-bottom:14px; }
+  .sample span { font-weight:400; color:var(--ink); display:block; margin-top:2px; }
+  .lh { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:2px solid var(--ink); padding-bottom:8px; }
+  .lh .co { font-size:13pt; font-weight:700; }
+  .lh .small { font-size:8.5pt; color:var(--grey); }
+  h2 { font-size:12pt; margin:16px 0 4px; }
+  h3 { font-size:10.5pt; margin:18px 0 6px; border-bottom:1px solid var(--line); padding-bottom:3px; }
+  .hint { color:var(--grey); font-size:8.8pt; }
+  .meta { background:#f5f6f8; border:1px solid var(--line); padding:8px 10px; font-size:9.3pt; }
+  .tablewrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:8.6pt; }
+  th, td { border:1px solid var(--line); padding:4px 5px; text-align:left; vertical-align:top; }
+  th { background:#eef0f3; }
+  tfoot td { border:none; border-top:1.5px solid var(--ink); padding-top:6px; }
+  .entry { border-top:1.5px solid var(--ink); padding-top:8px; margin-top:16px; break-inside:avoid-page; }
+  .entry-head { display:flex; justify-content:space-between; gap:10px; font-weight:700; }
+  .kv { display:grid; grid-template-columns:44mm 1fr; gap:8px; padding:3px 0; border-bottom:1px dotted var(--line); }
+  .kv .k { color:var(--grey); font-size:8.8pt; }
+  .lbl { font-size:8.8pt; font-weight:700; margin:8px 0 3px; color:var(--grey); text-transform:uppercase; letter-spacing:.03em; }
+  .pill { display:inline-block; font-size:8pt; font-weight:600; padding:1px 7px; border-radius:9px; margin:0 4px 4px 0; }
+  .due { background:#fff1d6; color:var(--amber); }
+  .photos { display:flex; gap:8px; flex-wrap:wrap; }
+  .photo { width:40mm; }
+  .photo .img { width:40mm; height:30mm; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-size:8pt; color:var(--grey); background:#eef0f3; }
+  .photo .img.paper { background:repeating-linear-gradient(#fbf8ef 0 11px,#a9bfdc 11px 12px); }
+  .photo .img.paper span { background:#fbf8efdd; padding:1px 4px; }
+  .photo .cap { font-size:7.8pt; color:var(--grey); margin-top:2px; }
+  ul.linked { margin:3px 0; padding-left:18px; font-size:8.8pt; }
+  .comp { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--line); padding:5px 0; }
+  .comp ul { margin:3px 0 0; padding-left:18px; font-size:8.4pt; }
+  .decl { border:1px solid var(--line); padding:8px 10px; margin-top:6px; }
+  .sign { display:flex; gap:30px; margin-top:34px; }
+  .sign div { flex:1; border-top:1px solid var(--ink); padding-top:3px; font-size:8.6pt; }
+  .note { border-left:3px solid var(--amber); background:#fffaf0; padding:6px 10px; font-size:8.8pt; margin:6px 0; }
+  @media (max-width:560px){ .kv{grid-template-columns:1fr; gap:0;} .sign{flex-direction:column; gap:30px;} .lh{flex-direction:column;} .lh .small[style]{text-align:left !important;} }
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="sample">SAMPLE — FICTIONAL DATA FOR DEMONSTRATION ONLY
+  <span>The company, trainee, technician, sites and SAQCC numbers below are invented. The photo boxes stand in for the real photos the app attaches. This shows the layout of the printed electronic logbook record that Vigil Fire produces.</span>
+</div>
+
+<div class="lh">
+  <div>
+    <div class="co">Example Fire Maintenance (Pty) Ltd</div>
+    <div class="small">12 Sample Road, Example Industrial, Gauteng · 011 000 0000 · office@example.co.za</div>
+  </div>
+  <div class="small" style="text-align:right;">SAQCC (Fire) registered company<br>Reg. no. SAMPLE-0000</div>
+</div>
+
+<h2>SAQCC (Fire) Registered Trainee: Electronic Logbook Record</h2>
+<div class="hint" style="margin-bottom:8px;">A supplementary electronic record supporting the trainee's handwritten workplace logbook and Portfolio of Evidence. It does not replace them. Each entry carries a photo of the matching handwritten page.</div>
+
+<div class="meta">
+  <strong>Trainee:</strong> Thabo Example<br>
+  <strong>Trainee registration no.:</strong> TR-SAMPLE-001<br>
+  <strong>Date registered as a trainee:</strong> 2026-08-03<br>
+  <strong>Company:</strong> Example Fire Maintenance (Pty) Ltd<br>
+  <strong>Period of training:</strong> 2026-08-03 to 2027-02-03<br>
+  <strong>Generated:</strong> 2026-11-07
+</div>
+
+<h3>Record integrity</h3>
+<div class="meta">
+  <strong>Entries:</strong> 3 (3 signed)<br>
+  <strong>Logged late (more than 2 days after the work):</strong> 1<br>
+  <strong>Signed late (more than 7 days after the work):</strong> 0<br>
+  <strong>Batch sign-offs:</strong> 0<br>
+  <strong>Handwritten page attached:</strong> 3 of 3<br>
+  <strong>Entries with supporting evidence photos:</strong> 3<br>
+  <strong>Signed entries linked to app maintenance records:</strong> 2 of 3
+</div>
+<div class="hint" style="margin-top:4px;">Dates and times are set by the server, not the trainee's phone. An entry can't be dated in the future or more than 14 days back, and its work date can't be changed once saved. Flags are shown to the assessor and never hidden.</div>
+
+<h3>Daily log: summary</h3>
+<div class="tablewrap"><table>
+  <thead><tr><th>Date</th><th>Type</th><th>Task</th><th>Witness &amp; SAQCC no.</th><th>Signed</th><th>Handwritten page</th><th>Flags</th></tr></thead>
+  <tbody>
+    <tr><td>2026-10-27</td><td>Workshop training</td><td>Strip, inspect and reassemble 9 kg DCP extinguishers</td><td>Pieter Sample<br>SAQCC-SAMPLE-123</td><td style="text-align:center;">✓</td><td>Attached</td><td>None</td></tr>
+    <tr><td>2026-10-29</td><td>On-the-job training</td><td>Annual maintenance of portable extinguishers at a warehouse</td><td>Pieter Sample<br>SAQCC-SAMPLE-123</td><td style="text-align:center;">✓</td><td>Attached</td><td>None</td></tr>
+    <tr><td>2026-11-02</td><td>On-the-job training</td><td>Hose reel maintenance and flow check at an office park</td><td>Pieter Sample<br>SAQCC-SAMPLE-123</td><td style="text-align:center;">✓</td><td>Attached</td><td>Late entry: logged 3 days after the work</td></tr>
+  </tbody>
+  <tfoot><tr><td colspan="7">Trainee initial: ________________ &nbsp;&nbsp;&nbsp; Technician initial: ________________ &nbsp;&nbsp;&nbsp; Page ___ of ___</td></tr></tfoot>
+</table></div>
+
+<h3>Daily log: full entries</h3>
+<div class="hint">Each entry in the trainee's own words, with the handwritten page, supporting evidence, the maintenance records saved in the app that day, and when it was logged and signed (server time, SAST).</div>
+
+<div class="entry">
+  <div class="entry-head"><span>2026-10-27 · Workshop training</span><span>Signed</span></div>
+  <div class="kv"><div class="k">Task or job</div><div class="v">Strip, inspect and reassemble 9 kg DCP extinguishers</div></div>
+  <div class="kv"><div class="k">Equipment or system worked on</div><div class="v">4 × 9 kg dry chemical powder stored-pressure extinguishers</div></div>
+  <div class="kv"><div class="k">Procedure followed</div><div class="v">Checked each unit was depressurised before opening. Removed the valve assembly, emptied the powder into a clean container and checked it was free-flowing with no lumps. Inspected the cylinder inside and out for corrosion and damage, checked the hose, nozzle and valve O-ring, refilled to the rated mass, repressurised and leak tested.</div></div>
+  <div class="kv"><div class="k">Standard or clause referenced</div><div class="v">SANS 1475-1</div></div>
+  <div class="kv"><div class="k">Findings, faults or results</div><div class="v">Three units passed. One had a cracked valve O-ring, which was replaced before refilling.</div></div>
+  <div class="kv"><div class="k">What I learned</div><div class="v">Why the unit must be fully depressurised before the valve is removed, and how to spot powder that has caked and must be replaced.</div></div>
+  <div class="lbl">Handwritten logbook page</div>
+  <div class="photos"><div class="photo"><div class="img paper"><span>Photo of handwritten page</span></div><div class="cap">Logbook p. 14</div></div></div>
+  <div class="lbl">Supporting evidence</div>
+  <div class="photos">
+    <div class="photo"><div class="img">Evidence photo</div><div class="cap">Cracked O-ring removed from unit 3</div></div>
+    <div class="photo"><div class="img">Evidence photo</div><div class="cap">Refilled units on the scale</div></div>
+  </div>
+  <div class="hint" style="margin-top:6px;">No maintenance records were saved in the app on this date by the technician or trainee (workshop day).</div>
+  <div class="lbl">Record of when</div>
+  <div class="kv"><div class="k">Entry logged</div><div class="v">2026-10-27 16:42 (0 days after the work)</div></div>
+  <div class="kv"><div class="k">Signed</div><div class="v">2026-10-28 07:15 (1 day after the work)</div></div>
+  <div class="kv"><div class="k">Technician comments</div><div class="v">Good, careful work. Thabo found the damaged O-ring himself. Needs more practice reading the cylinder markings.</div></div>
+  <div class="kv"><div class="k">Signed by</div><div class="v">Pieter Sample · SAQCC-SAMPLE-123</div></div>
+</div>
+
+<div class="entry">
+  <div class="entry-head"><span>2026-10-29 · On-the-job training · Sample Logistics Warehouse</span><span>Signed</span></div>
+  <div class="kv"><div class="k">Task or job</div><div class="v">Annual maintenance of portable extinguishers at a warehouse</div></div>
+  <div class="kv"><div class="k">Equipment or system worked on</div><div class="v">6 portable extinguishers (4 × DCP, 2 × CO₂)</div></div>
+  <div class="kv"><div class="k">Procedure followed</div><div class="v">Checked each unit was in its marked position, unobstructed and with signage in place. Checked the seal and tamper indicator, pressure gauge, hose and nozzle, and the cylinder for damage or corrosion. Weighed the CO₂ units and compared them with the stamped mass. Recorded each unit in Vigil Fire and fitted a new maintenance label.</div></div>
+  <div class="kv"><div class="k">Standard or clause referenced</div><div class="v">SANS 1475-1</div></div>
+  <div class="kv"><div class="k">Findings, faults or results</div><div class="v">Five units passed. One CO₂ unit was under its stamped mass and was taken back to the workshop for recharge.</div></div>
+  <div class="kv"><div class="k">What I learned</div><div class="v">How to read the stamped mass on a CO₂ cylinder and when the loss is enough for the unit to come off site.</div></div>
+  <div class="lbl">Handwritten logbook page</div>
+  <div class="photos"><div class="photo"><div class="img paper"><span>Photo of handwritten page</span></div><div class="cap">Logbook p. 15</div></div></div>
+  <div class="lbl">Supporting evidence</div>
+  <div class="photos"><div class="photo"><div class="img">Evidence photo</div><div class="cap">CO₂ unit on the scale, under mass</div></div></div>
+  <div class="lbl">App records saved that day (6)</div>
+  <div class="hint">Maintenance records the witnessing technician or trainee saved in Vigil Fire on 2026-10-29, attached automatically at sign-off.</div>
+  <ul class="linked">
+    <li>Sample Logistics Warehouse: DCP 9 kg SN-A1001 · Loading bay (maintenance, Thabo Example)</li>
+    <li>Sample Logistics Warehouse: DCP 9 kg SN-A1002 · Dispatch office (maintenance, Thabo Example)</li>
+    <li>Sample Logistics Warehouse: DCP 9 kg SN-A1003 · Racking aisle 3 (maintenance, Thabo Example)</li>
+    <li>Sample Logistics Warehouse: DCP 4.5 kg SN-A1004 · Forklift charging (maintenance, Thabo Example)</li>
+    <li>Sample Logistics Warehouse: CO₂ 5 kg SN-B2001 · Server room (maintenance, Pieter Sample)</li>
+    <li>Sample Logistics Warehouse: CO₂ 5 kg SN-B2002 · Electrical DB room (removed for recharge, Pieter Sample)</li>
+  </ul>
+  <div class="lbl">Record of when</div>
+  <div class="kv"><div class="k">Entry logged</div><div class="v">2026-10-29 17:05 (0 days after the work)</div></div>
+  <div class="kv"><div class="k">Signed</div><div class="v">2026-10-30 08:02 (1 day after the work)</div></div>
+  <div class="kv"><div class="k">Technician comments</div><div class="v">Thabo did all six units himself under supervision. He correctly picked out the under-mass CO₂ unit and recorded it properly.</div></div>
+  <div class="kv"><div class="k">Signed by</div><div class="v">Pieter Sample · SAQCC-SAMPLE-123</div></div>
+</div>
+
+<div class="entry">
+  <div class="entry-head"><span>2026-11-02 · On-the-job training · Example Office Park</span><span>Signed</span></div>
+  <div><span class="pill due">Late entry: logged 3 days after the work</span></div>
+  <div class="note">This entry shows how a flag appears. The trainee logged the day three days after the work, so it is marked for the assessor. It still had to carry the handwritten page, which was written on the day.</div>
+  <div class="kv"><div class="k">Task or job</div><div class="v">Hose reel maintenance and flow check at an office park</div></div>
+  <div class="kv"><div class="k">Equipment or system worked on</div><div class="v">3 fire hose reels, ground and first floor</div></div>
+  <div class="kv"><div class="k">Procedure followed</div><div class="v">Checked each reel was accessible and its signage in place. Ran the full length of hose out and checked it for cracks, kinks and leaks. Opened the isolating valve and checked flow at the nozzle, checked the nozzle shut-off, then rewound the hose neatly and recorded each reel.</div></div>
+  <div class="kv"><div class="k">Standard or clause referenced</div><div class="v">SANS 543</div></div>
+  <div class="kv"><div class="k">Findings, faults or results</div><div class="v">Two reels passed. One reel had a leaking nozzle, reported to the client for a replacement nozzle.</div></div>
+  <div class="kv"><div class="k">What I learned</div><div class="v">How to run out and rewind a hose reel without kinking it, and what an acceptable flow at the nozzle looks like.</div></div>
+  <div class="lbl">Handwritten logbook page</div>
+  <div class="photos"><div class="photo"><div class="img paper"><span>Photo of handwritten page</span></div><div class="cap">Logbook p. 16</div></div></div>
+  <div class="lbl">Supporting evidence</div>
+  <div class="photos"><div class="photo"><div class="img">Evidence photo</div><div class="cap">Leaking nozzle on reel 2</div></div></div>
+  <div class="lbl">App records saved that day (3)</div>
+  <div class="hint">Maintenance records the witnessing technician or trainee saved in Vigil Fire on 2026-11-02, attached automatically at sign-off.</div>
+  <ul class="linked">
+    <li>Example Office Park: Hose reel HR-01 · Ground floor lobby (maintenance, Thabo Example)</li>
+    <li>Example Office Park: Hose reel HR-02 · Ground floor east (maintenance, Thabo Example)</li>
+    <li>Example Office Park: Hose reel HR-03 · First floor passage (maintenance, Thabo Example)</li>
+  </ul>
+  <div class="lbl">Record of when</div>
+  <div class="kv"><div class="k">Entry logged</div><div class="v">2026-11-05 19:20 (3 days after the work)</div></div>
+  <div class="kv"><div class="k">Signed</div><div class="v">2026-11-06 07:48 (4 days after the work)</div></div>
+  <div class="kv"><div class="k">Technician comments</div><div class="v">Work was done correctly. Reminded Thabo to complete the app entry on the same day as the handwritten page.</div></div>
+  <div class="kv"><div class="k">Signed by</div><div class="v">Pieter Sample · SAQCC-SAMPLE-123</div></div>
+</div>
+
+<h3>Competency checklist — aspects to practice on-the-job (extract)</h3>
+<div class="hint" style="margin-bottom:4px;">The full record lists all 33 competencies. A competency is achieved once 4 dated technician observations are logged against it.</div>
+<div class="hint" style="font-weight:700; text-transform:uppercase; margin-top:8px;">Extinguisher maintenance</div>
+<div class="comp"><div><strong>De-pressurise an extinguisher safely</strong>
+  <ul><li><strong>2026-10-27</strong> — Depressurised four DCP units before removing the valve (Pieter Sample)</li></ul></div>
+  <div><span class="pill due">1 / 4</span></div></div>
+<div class="comp"><div><strong>Carry out external and internal inspection of the cylinder body</strong>
+  <ul><li><strong>2026-10-27</strong> — Inspected four cylinders inside and out (Pieter Sample)</li><li><strong>2026-10-29</strong> — External checks on six units on site (Pieter Sample)</li></ul></div>
+  <div><span class="pill due">2 / 4</span></div></div>
+<div class="comp"><div><strong>Sift dry powder and identify the condition of the powder</strong>
+  <ul><li><strong>2026-10-27</strong> — Checked powder was free-flowing, no caking (Pieter Sample)</li></ul></div>
+  <div><span class="pill due">1 / 4</span></div></div>
+
+<div class="hint" style="margin-top:14px;">Generated by Vigil Fire on 2026-11-07. This record is the property of the trainee. It supports, and does not replace, the trainee's handwritten workplace logbook and Portfolio of Evidence for the SAQCC EISA.</div>
+
+<h3 style="margin-top:22px;">Declaration</h3>
+<div class="decl">We confirm that the entries in this logbook are a true and accurate record of the training undertaken.</div>
+<div class="sign"><div>Trainee signature &amp; date</div><div>Supervising technician signature, SAQCC no. &amp; date</div></div>
+
+</div>
+</body>
+</html>

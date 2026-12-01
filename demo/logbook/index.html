@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trainee Logbook Demo · Vigil Fire</title>
+<meta name="description" content="Interactive demo of the Vigil Fire SAQCC trainee logbook: log an entry, sign it off as the witnessing technician, and download a sample printed logbook record.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1A1D21">
+<style>
+  :root{
+    --ink:#17191C; --paper:#EEF1F4; --paper-dim:#E3E7EB; --surface:#FFFFFF; --header:#1A1D21;
+    --red:#C8102E; --red-dark:#8F0B21; --amber:#A85D00; --amber-bg:#FAEBCF;
+    --green:#1C7A46; --green-bg:#E0EFE7; --grey:#63696F; --line:#D5D9DE; --line-strong:#B9BFC6;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; color:var(--ink); background:#d9dee3; -webkit-text-size-adjust:100%;}
+  button{font-family:inherit;}
+
+  /* Page around the phone */
+  .stage{max-width:1080px; margin:0 auto; padding:28px 20px 40px; display:grid; grid-template-columns:1fr 400px; gap:36px; align-items:start;}
+  .intro h1{font-size:1.6rem; line-height:1.2; margin:0 0 10px;}
+  .intro p{color:#3b4046; line-height:1.55; margin:0 0 12px;}
+  .intro .eyebrow{display:inline-block; font-size:.72rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--red); margin-bottom:8px;}
+  .steps{list-style:none; padding:0; margin:18px 0; counter-reset:s;}
+  .steps li{counter-increment:s; position:relative; padding:10px 0 10px 40px; border-top:1px solid #c7cdd3; line-height:1.45; font-size:.95rem;}
+  .steps li::before{content:counter(s); position:absolute; left:0; top:9px; width:26px; height:26px; border-radius:50%; background:var(--header); color:#fff; font-size:.8rem; font-weight:700; display:flex; align-items:center; justify-content:center;}
+  .dl{display:flex; flex-wrap:wrap; gap:10px; margin-top:16px;}
+  .dl a{display:inline-flex; align-items:center; gap:8px; padding:12px 16px; border-radius:8px; font-weight:700; font-size:.92rem; text-decoration:none;}
+  .dl a.primary{background:var(--red); color:#fff;}
+  .dl a.secondary{background:#fff; color:var(--ink); border:1px solid var(--line-strong);}
+  .dl svg{width:18px; height:18px;}
+  .note{font-size:.82rem; color:#4d535a; background:#fff; border-left:3px solid var(--amber); padding:10px 12px; border-radius:0 6px 6px 0; margin-top:18px; line-height:1.5;}
+
+  /* Phone */
+  .phone{background:var(--paper); border-radius:30px; border:10px solid #101214; box-shadow:0 20px 50px rgba(0,0,0,.28); overflow:hidden; height:800px; display:flex; flex-direction:column; position:relative;}
+  header.top{background:var(--header); color:#fff; padding:12px 14px; display:flex; align-items:center; gap:10px; flex-shrink:0;}
+  header.top .logo{width:30px; height:30px; border-radius:7px; background:var(--red); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  header.top .logo svg{width:18px; height:18px; stroke:#fff; fill:none;}
+  header.top .t{font-weight:800; letter-spacing:.06em; text-transform:uppercase; font-size:.9rem;}
+  header.top .s{font-size:.72rem; color:#b8bec5;}
+  .roles{display:flex; background:var(--header); padding:0 8px 8px; gap:6px; flex-shrink:0;}
+  .roles button{flex:1; border:1px solid #3a3f45; background:transparent; color:#c9ced4; font-size:.74rem; font-weight:700; padding:7px 4px; border-radius:7px; cursor:pointer; text-transform:uppercase; letter-spacing:.03em;}
+  .roles button[aria-selected="true"]{background:#fff; color:var(--ink); border-color:#fff;}
+  .demo-strip{background:var(--amber-bg); color:#6b3d00; font-size:.72rem; font-weight:600; text-align:center; padding:5px 8px; flex-shrink:0;}
+  main{flex:1; overflow-y:auto; padding:14px; -webkit-overflow-scrolling:touch;}
+  .view{display:none;} .view.active{display:block;}
+
+  h2{font-size:.95rem; text-transform:uppercase; letter-spacing:.04em; margin:2px 0 12px;}
+  h3{font-size:.8rem; text-transform:uppercase; letter-spacing:.04em; color:var(--grey); margin:16px 0 8px;}
+  .card{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:10px;}
+  .row-item{background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--amber); border-radius:9px; padding:10px 12px; margin-bottom:8px; cursor:pointer; text-align:left; width:100%; display:block; color:inherit; font-size:inherit;}
+  .row-item.signed{border-left-color:var(--green);}
+  .row-item:hover{background:#fafbfc;}
+  .row-item .top{display:flex; justify-content:space-between; align-items:center; gap:8px;}
+  .row-item .date{font-weight:700; font-size:.9rem;}
+  .row-item .sub{font-size:.8rem; color:var(--grey); margin-top:3px;}
+  .pill{display:inline-block; font-size:.66rem; font-weight:700; padding:3px 8px; border-radius:10px; text-transform:uppercase; letter-spacing:.02em; white-space:nowrap;}
+  .pill.due{background:var(--amber-bg); color:var(--amber);}
+  .pill.pass{background:var(--green-bg); color:var(--green);}
+  .pill.fail{background:#FBE3E6; color:var(--red-dark);}
+  .flags{display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 2px;}
+  .stat{display:flex; gap:10px; margin-bottom:12px;}
+  .stat div{flex:1; background:var(--surface); border:1px solid var(--line); border-radius:9px; padding:9px 10px;}
+  .stat b{display:block; font-size:1.2rem;}
+  .stat span{font-size:.7rem; color:var(--grey); text-transform:uppercase; letter-spacing:.03em; font-weight:700;}
+
+  .btn{display:block; width:100%; background:var(--red); color:#fff; border:none; border-radius:8px; padding:12px; font-size:.92rem; font-weight:700; cursor:pointer; margin-top:10px;}
+  .btn.secondary{background:var(--surface); color:var(--ink); border:1px solid var(--line-strong);}
+  .btn:disabled{opacity:.45; cursor:not-allowed;}
+  .backbar{display:flex; align-items:center; gap:10px; margin-bottom:12px;}
+  .backbar button{width:34px; height:34px; border-radius:7px; border:1px solid var(--line-strong); background:var(--surface); cursor:pointer; display:flex; align-items:center; justify-content:center; padding:0;}
+  .backbar svg{width:18px; height:18px;}
+  .backbar h2{margin:0;}
+
+  label{display:block; font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--grey); margin:12px 0 5px;}
+  input,textarea,select{width:100%; padding:10px 11px; font-size:.92rem; border:1px solid var(--line-strong); border-radius:7px; background:var(--paper); color:var(--ink); font-family:inherit;}
+  textarea{min-height:70px; resize:vertical;}
+  .count{font-size:.72rem; color:var(--green); margin-top:3px;}
+  .count.short{color:var(--amber);}
+  .hint{font-size:.76rem; color:var(--grey); line-height:1.5; margin-top:6px;}
+
+  .kv{display:grid; grid-template-columns:110px 1fr; gap:8px; padding:6px 0; border-bottom:1px dotted var(--line); font-size:.84rem;}
+  .kv .k{color:var(--grey); font-size:.76rem;}
+  .kv .v{white-space:pre-wrap;}
+  .photos{display:grid; grid-template-columns:repeat(auto-fill,minmax(88px,1fr)); gap:8px; margin:4px 0;}
+  .ph{border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--surface);}
+  .ph .img{height:72px; display:flex; align-items:center; justify-content:center; font-size:.64rem; color:var(--grey); text-align:center; padding:4px;}
+  .ph .img.paper{background:repeating-linear-gradient(#fbf8ef 0 11px,#a9bfdc 11px 12px);}
+  .ph .img.paper span{background:#fbf8efcc; padding:2px 4px; border-radius:3px;}
+  .ph .img.ev{background:#e4e8ec;}
+  .ph .cap{font-size:.66rem; padding:4px 6px; line-height:1.25;}
+  .addph{border:1.5px dashed var(--line-strong); border-radius:8px; height:72px; display:flex; align-items:center; justify-content:center; font-size:.72rem; color:var(--grey); cursor:pointer; background:none; width:100%; font-weight:600;}
+  ul.linked{margin:4px 0; padding-left:18px; font-size:.8rem;}
+  ul.linked li{margin:3px 0;}
+
+  #toast{position:absolute; left:50%; bottom:22px; transform:translateX(-50%) translateY(16px); background:var(--ink); color:#fff; padding:10px 14px; border-radius:8px; font-size:.8rem; font-weight:600; opacity:0; pointer-events:none; transition:opacity .2s, transform .2s; max-width:86%; text-align:center; z-index:5;}
+  #toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+
+  @media (max-width:860px){
+    body{background:var(--paper);}
+    .stage{grid-template-columns:1fr; padding:0; gap:0;}
+    .intro{padding:18px 16px 6px; order:2;}
+    .phone{order:1; border:none; border-radius:0; box-shadow:none; height:auto; min-height:100vh; min-height:100dvh;}
+    main{overflow:visible;}
+    #toast{position:fixed;}
+  }
+  @media (prefers-reduced-motion:reduce){ #toast{transition:none;} }
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <section class="intro">
+    <span class="eyebrow">Vigil Fire · Trainee Module</span>
+    <h1>SAQCC trainee logbook: interactive demo</h1>
+    <p>Vigil Fire's electronic logbook <strong>supports the trainee's handwritten workplace logbook and Portfolio of Evidence. It does not replace them.</strong> Each entry carries a photo of the matching handwritten page, supporting evidence and the day's maintenance records, with dates set by the server.</p>
+    <ol class="steps">
+      <li><strong>Trainee:</strong> open an entry, or log a new day. Each field has a minimum length, and the handwritten page photo is required.</li>
+      <li><strong>Technician:</strong> open the entry awaiting sign-off, add comments (at least 30 characters) and sign. A signed entry locks.</li>
+      <li><strong>Assessor:</strong> see the record-integrity summary and download the printed logbook record.</li>
+    </ol>
+    <div class="dl">
+      <a class="primary" href="Vigil-Fire-sample-trainee-logbook.pdf" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download sample logbook (PDF)</a>
+      <a class="secondary" href="sample-logbook.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>View in browser</a>
+    </div>
+    <div class="note">All names, sites, SAQCC numbers and photos in this demo are fictional. Nothing you enter is saved or sent anywhere.</div>
+  </section>
+
+  <div class="phone" id="phone">
+    <header class="top">
+      <div class="logo"><svg viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22c4 0 7-3 7-7 0-3-2-5.5-3.5-7.5-.5 2-1.5 3-3 3.5C13 8 12 5 9.5 2 9 6 5 9 5 15c0 4 3 7 7 7Z"/></svg></div>
+      <div><div class="t">Vigil Fire</div><div class="s" id="roleSub">Trainee · Thabo Example</div></div>
+    </header>
+    <div class="roles" role="tablist" aria-label="View the demo as">
+      <button role="tab" aria-selected="true" data-role="trainee">Trainee</button>
+      <button role="tab" aria-selected="false" data-role="tech">Technician</button>
+      <button role="tab" aria-selected="false" data-role="assessor">Assessor</button>
+    </div>
+    <div class="demo-strip">Demo with fictional data · nothing is saved</div>
+    <main id="screen" aria-live="polite"></main>
+    <div id="toast" role="status"></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  'use strict';
+  const RULES = { LATE_ENTRY:2, MAX_BACK:14, LATE_SIGN:7, MIN_COMMENTS:30 };
+  const FIELDS = [
+    ['task','Task or job',10],
+    ['equipment','Equipment or system worked on',3],
+    ['procedure','Procedure followed',80],
+    ['standardRef','Standard or clause referenced',0],
+    ['findings','Findings, faults or results',20],
+    ['learned','What I learned',30]
+  ];
+  const TODAY = '2026-11-21';
+  const TECH = { name:'Pieter Sample', saqcc:'SAQCC-SAMPLE-123' };
+
+  const entries = [
+    { id:'e1', date:'2026-10-27', type:'Workshop training', site:'', status:'signed',
+      task:'Strip, inspect and reassemble 9 kg DCP extinguishers',
+      equipment:'4 × 9 kg dry chemical powder stored-pressure extinguishers',
+      procedure:'Checked each unit was depressurised before opening. Removed the valve assembly, emptied the powder into a clean container and checked it was free-flowing with no lumps. Inspected the cylinder inside and out, checked the hose, nozzle and valve O-ring, refilled to the rated mass, repressurised and leak tested.',
+      standardRef:'SANS 1475-1', findings:'Three units passed. One had a cracked valve O-ring, which was replaced before refilling.',
+      learned:'Why the unit must be fully depressurised before the valve is removed, and how to spot powder that has caked.',
+      pages:['Logbook p. 14'], evidence:['Cracked O-ring removed from unit 3','Refilled units on the scale'], linked:[],
+      logged:'2026-10-27 16:42', lateDays:0, signed:'2026-10-28 07:15', signDays:1,
+      comments:'Good, careful work. Thabo found the damaged O-ring himself. Needs more practice reading the cylinder markings.' },
+    { id:'e2', date:'2026-10-29', type:'On-the-job training', site:'Sample Logistics Warehouse', status:'signed',
+      task:'Annual maintenance of portable extinguishers at a warehouse',
+      equipment:'6 portable extinguishers (4 × DCP, 2 × CO₂)',
+      procedure:'Checked each unit was in its marked position, unobstructed and with signage in place. Checked the seal and tamper indicator, pressure gauge, hose and nozzle, and the cylinder for damage or corrosion. Weighed the CO₂ units against the stamped mass. Recorded each unit in Vigil Fire and fitted a new maintenance label.',
+      standardRef:'SANS 1475-1', findings:'Five units passed. One CO₂ unit was under its stamped mass and was taken back to the workshop for recharge.',
+      learned:'How to read the stamped mass on a CO₂ cylinder and when the loss is enough for the unit to come off site.',
+      pages:['Logbook p. 15'], evidence:['CO₂ unit on the scale, under mass'],
+      linked:['DCP 9 kg SN-A1001 · Loading bay','DCP 9 kg SN-A1002 · Dispatch office','DCP 9 kg SN-A1003 · Racking aisle 3','DCP 4.5 kg SN-A1004 · Forklift charging','CO₂ 5 kg SN-B2001 · Server room','CO₂ 5 kg SN-B2002 · Electrical DB room (removed for recharge)'],
+      logged:'2026-10-29 17:05', lateDays:0, signed:'2026-10-30 08:02', signDays:1,
+      comments:'Thabo did all six units himself under supervision. He correctly picked out the under-mass CO₂ unit and recorded it properly.' },
+    { id:'e3', date:'2026-11-02', type:'On-the-job training', site:'Example Office Park', status:'signed',
+      task:'Hose reel maintenance and flow check at an office park',
+      equipment:'3 fire hose reels, ground and first floor',
+      procedure:'Checked each reel was accessible with signage in place. Ran the full length of hose out and checked it for cracks, kinks and leaks. Opened the isolating valve, checked flow at the nozzle and the nozzle shut-off, then rewound the hose and recorded each reel.',
+      standardRef:'SANS 543', findings:'Two reels passed. One reel had a leaking nozzle, reported to the client for a replacement nozzle.',
+      learned:'How to run out and rewind a hose reel without kinking it, and what acceptable flow at the nozzle looks like.',
+      pages:['Logbook p. 16'], evidence:['Leaking nozzle on reel 2'],
+      linked:['Hose reel HR-01 · Ground floor lobby','Hose reel HR-02 · Ground floor east','Hose reel HR-03 · First floor passage'],
+      logged:'2026-11-05 19:20', lateDays:3, signed:'2026-11-06 07:48', signDays:4,
+      comments:'Work was done correctly. Reminded Thabo to complete the app entry on the same day as the handwritten page.' },
+    { id:'e4', date:'2026-11-20', type:'On-the-job training', site:'Sample Retail Centre', status:'draft',
+      task:'Six-monthly maintenance of portable extinguishers at a retail centre',
+      equipment:'8 portable extinguishers (6 × DCP, 2 × CO₂)',
+      procedure:'Checked each unit was in position, visible and unobstructed. Checked the seal and tamper indicator, gauge, hose, nozzle and cylinder condition, weighed the CO₂ units, and recorded each unit in Vigil Fire before fitting a new maintenance label.',
+      standardRef:'SANS 1475-1', findings:'All eight units passed. One unit was blocked by stock and the store manager was asked to clear it.',
+      learned:'That an obstructed unit is a finding in its own right and must be reported to the client, even when the unit itself passes.',
+      pages:['Logbook p. 17'], evidence:['Unit blocked by stock before clearing'],
+      linked:['DCP 9 kg SN-C3001 · Main entrance','DCP 9 kg SN-C3002 · Food court','DCP 9 kg SN-C3003 · Stockroom','DCP 9 kg SN-C3004 · Loading dock','DCP 4.5 kg SN-C3005 · Security office','DCP 4.5 kg SN-C3006 · Plant room','CO₂ 5 kg SN-D4001 · Server room','CO₂ 5 kg SN-D4002 · Main DB room'],
+      logged:'2026-11-20 17:31', lateDays:0, signed:null, signDays:null, comments:'' }
+  ];
+
+  const $ = s => document.querySelector(s);
+  const screen = $('#screen');
+  let role = 'trainee';
+  let draft = null;   // the trainee's new-entry form state
+
+  const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const days = (a,b) => Math.round((Date.parse(b)-Date.parse(a))/86400000);
+  function toast(msg){
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toast._t); toast._t = setTimeout(()=>t.classList.remove('show'), Math.min(6000, 1800 + msg.length*45));
+  }
+  const BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>';
+  function backbar(title, fn){ return `<div class="backbar"><button type="button" aria-label="Back" data-act="${fn}">${BACK}</button><h2>${esc(title)}</h2></div>`; }
+
+  function flags(e){
+    const f = [];
+    if(e.lateDays > RULES.LATE_ENTRY) f.push(['due',`Late entry: logged ${e.lateDays} days after the work`]);
+    if(e.signDays != null && e.signDays > RULES.LATE_SIGN) f.push(['due',`Late sign-off: ${e.signDays} days after the work`]);
+    if(!e.pages.length) f.push(['due','Handwritten page photo missing']);
+    return f;
+  }
+  const flagsHTML = e => { const f = flags(e); return f.length ? `<div class="flags">${f.map(([c,l])=>`<span class="pill ${c}">${esc(l)}</span>`).join('')}</div>` : ''; };
+  function photos(list, kind){
+    return `<div class="photos">${list.map(c=>`<div class="ph"><div class="img ${kind}">${kind==='paper'?'<span>Handwritten page</span>':'Evidence photo'}</div><div class="cap">${esc(c)}</div></div>`).join('')}</div>`;
+  }
+  function rowHTML(e, act){
+    const signed = e.status==='signed';
+    return `<button type="button" class="row-item ${signed?'signed':''}" data-act="${act}" data-id="${e.id}">
+      <div class="top"><span class="date">${esc(e.date)}</span><span class="pill ${signed?'pass':'due'}">${signed?'Signed':'Awaiting sign-off'}</span></div>
+      <div class="sub">${esc(e.task)}${e.site?' · '+esc(e.site):''}</div>${flagsHTML(e)}</button>`;
+  }
+  function detailHTML(e){
+    const kv = (k,v)=> v ? `<div class="kv"><div class="k">${esc(k)}</div><div class="v">${esc(v)}</div></div>` : '';
+    return `${flagsHTML(e)}
+      <div class="card">
+        ${kv('Date', e.date)}${kv('Type', e.type)}${kv('Site', e.site)}
+        ${FIELDS.map(([k,l])=>kv(l, e[k])).join('')}
+        ${kv('Witness', TECH.name+' · '+TECH.saqcc)}
+      </div>
+      <h3>Handwritten logbook page</h3>${photos(e.pages,'paper')}
+      ${e.evidence.length ? `<h3>Supporting evidence</h3>${photos(e.evidence,'ev')}` : ''}
+      ${e.linked.length ? `<h3>App records saved that day (${e.linked.length})</h3>
+        <div class="hint" style="margin-top:0;">${e.status==='signed'?'Attached automatically at sign-off.':'Attached automatically when the technician signs.'}</div>
+        <ul class="linked">${e.linked.map(r=>`<li>${esc((e.site||'')+': '+r)}</li>`).join('')}</ul>` : ''}
+      <h3>Record of when (server time)</h3>
+      <div class="card">
+        ${kv('Entry logged', `${e.logged} (${e.lateDays} day${e.lateDays===1?'':'s'} after the work)`)}
+        ${e.signed ? kv('Signed', `${e.signed} (${e.signDays} day${e.signDays===1?'':'s'} after the work)`) : kv('Signed','Not yet')}
+        ${e.signed ? kv('Technician comments', e.comments) : ''}
+      </div>`;
+  }
+
+  /* ---------- Trainee ---------- */
+  function traineeHome(){
+    const signed = entries.filter(e=>e.status==='signed').length;
+    screen.innerHTML = `<h2>My training</h2>
+      <div class="stat"><div><b>${entries.length}</b><span>Entries</span></div><div><b>${signed}</b><span>Signed</span></div><div><b>3 / 33</b><span>Competencies</span></div></div>
+      <div class="card"><div style="font-weight:700;">Supervised training</div><div class="hint" style="margin-top:3px;">Example Fire Maintenance (Pty) Ltd · 2026-08-03 to 2027-02-03 · Supervisor: ${esc(TECH.name)}</div></div>
+      <button class="btn" type="button" data-act="newEntry">+ Log a training day</button>
+      <h3>Daily logbook</h3>
+      ${entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=>rowHTML(e,'tView')).join('')}`;
+  }
+  function traineeView(id){
+    const e = entries.find(x=>x.id===id);
+    screen.innerHTML = backbar('Logbook entry','tHome') + detailHTML(e) +
+      (e.status==='signed' ? `<div class="hint">Signed entries are locked. Nobody can edit them, including the trainee and the admin.</div>` : `<div class="hint">Waiting for ${esc(TECH.name)} to sign. Switch to the <strong>Technician</strong> tab above to sign it.</div>`);
+  }
+  function newEntry(){
+    if(!draft) draft = { date:TODAY, type:'On-the-job training', pages:0, evidence:0, f:{} };
+    const minDate = new Date(Date.parse(TODAY) - RULES.MAX_BACK*86400000).toISOString().slice(0,10);
+    screen.innerHTML = backbar('Log a training day','tHome') + `
+      <div class="hint" style="margin-top:0;">Fill in your handwritten logbook first, then record the same day here.</div>
+      <label for="fDate">Date of the work</label>
+      <input id="fDate" type="date" min="${minDate}" max="${TODAY}" value="${esc(draft.date)}">
+      <div class="hint">No future dates, and no more than ${RULES.MAX_BACK} days back. Entries made more than ${RULES.LATE_ENTRY} days after the work are flagged. The date can't be changed after saving.</div>
+      <label for="fType">Type</label>
+      <select id="fType"><option${draft.type==='On-the-job training'?' selected':''}>On-the-job training</option><option${draft.type==='Workshop training'?' selected':''}>Workshop training</option></select>
+      ${FIELDS.map(([k,l,min])=>`<label for="f_${k}">${esc(l)}${min?'':' (optional)'}</label>
+        ${k==='procedure'||k==='findings'||k==='learned' ? `<textarea id="f_${k}" data-k="${k}" data-min="${min}">${esc(draft.f[k]||'')}</textarea>` : `<input id="f_${k}" data-k="${k}" data-min="${min}" value="${esc(draft.f[k]||'')}">`}
+        ${min?`<div class="count" data-for="f_${k}"></div>`:''}`).join('')}
+      <label>Handwritten logbook page (required)</label>
+      <div class="photos">${Array.from({length:draft.pages},(_, i)=>`<div class="ph"><div class="img paper"><span>Handwritten page</span></div><div class="cap">Page photo ${i+1}</div></div>`).join('')}
+        ${draft.pages<3?'<button type="button" class="addph" data-act="addPage">+ Photo of page</button>':''}</div>
+      <label>Supporting evidence (optional)</label>
+      <div class="photos">${Array.from({length:draft.evidence},(_, i)=>`<div class="ph"><div class="img ev">Evidence photo</div><div class="cap">Photo ${i+1}</div></div>`).join('')}
+        ${draft.evidence<8?'<button type="button" class="addph" data-act="addEvidence">+ Evidence photo</button>':''}</div>
+      <button class="btn" type="button" data-act="saveEntry">Save entry</button>
+      <div class="hint">In the real app, photos come from the phone's camera and the entry goes to ${esc(TECH.name)} for sign-off.</div>`;
+    screen.querySelectorAll('[data-min]').forEach(updateCount);
+  }
+  function updateCount(el){
+    const out = screen.querySelector(`.count[data-for="${el.id}"]`); if(!out) return;
+    const min = +el.dataset.min, n = el.value.trim().length;
+    out.textContent = n >= min ? `${n} characters` : `${n} / ${min} characters minimum`;
+    out.classList.toggle('short', n < min);
+  }
+  function readDraft(){
+    if(!draft) return;
+    const d = $('#fDate'); if(d) draft.date = d.value;
+    const t = $('#fType'); if(t) draft.type = t.value;
+    screen.querySelectorAll('[data-k]').forEach(el=>{ draft.f[el.dataset.k] = el.value; });
+  }
+  function saveEntry(){
+    readDraft();
+    if(!draft.date || draft.date > TODAY){ toast('The date can’t be in the future'); return; }
+    const back = days(draft.date, TODAY);
+    if(back > RULES.MAX_BACK){ toast(`Too late: entries must be made within ${RULES.MAX_BACK} days of the work`); return; }
+    for(const [k,l,min] of FIELDS){
+      if((draft.f[k]||'').trim().length < min){ toast(`${l}: at least ${min} characters`); const el = $('#f_'+k); if(el) el.focus(); return; }
+    }
+    if(!draft.pages){ toast('Add a photo of the handwritten logbook page'); return; }
+    const e = { id:'n'+Date.now(), date:draft.date, type:draft.type, site:'', status:'draft',
+      task:draft.f.task.trim(), equipment:draft.f.equipment.trim(), procedure:draft.f.procedure.trim(), standardRef:(draft.f.standardRef||'').trim(),
+      findings:draft.f.findings.trim(), learned:draft.f.learned.trim(),
+      pages:Array.from({length:draft.pages},(_, i)=>'Page photo '+(i+1)), evidence:Array.from({length:draft.evidence},(_, i)=>'Photo '+(i+1)), linked:[],
+      logged:TODAY+' 18:05', lateDays:back, signed:null, signDays:null, comments:'' };
+    entries.push(e); draft = null;
+    toast(back > RULES.LATE_ENTRY ? `Saved, and flagged as a late entry (${back} days after the work)` : 'Saved. Sent to the technician for sign-off');
+    traineeHome();
+  }
+
+  /* ---------- Technician ---------- */
+  function techHome(){
+    const waiting = entries.filter(e=>e.status==='draft');
+    const done = entries.filter(e=>e.status==='signed').sort((a,b)=>b.date.localeCompare(a.date));
+    screen.innerHTML = `<h2>Sign-offs</h2>
+      <div class="hint" style="margin-top:0;">Only the registered technician named as witness, who was there on the day, can sign an entry.</div>
+      <h3>Awaiting my sign-off (${waiting.length})</h3>
+      ${waiting.length ? waiting.map(e=>rowHTML(e,'sView')).join('') : '<div class="card hint" style="margin-top:0;">Nothing waiting. Log a new day on the Trainee tab to try signing it.</div>'}
+      <h3>Signed by me</h3>${done.map(e=>rowHTML(e,'sView')).join('')}`;
+  }
+  function signView(id){
+    const e = entries.find(x=>x.id===id);
+    if(e.status==='signed'){ screen.innerHTML = backbar('Signed entry','sHome') + detailHTML(e) + '<div class="hint">This entry is signed and locked.</div>'; return; }
+    screen.innerHTML = backbar('Sign off entry','sHome') + `<div class="hint" style="margin-top:0;">Trainee: Thabo Example · TR-SAMPLE-001</div>` + detailHTML(e) + `
+      <label for="sComments">Technician comments (required)</label>
+      <textarea id="sComments" data-min="${RULES.MIN_COMMENTS}" placeholder="What the trainee did well and what to work on"></textarea>
+      <div class="count" data-for="sComments"></div>
+      <button class="btn" type="button" data-act="sign" data-id="${e.id}">Sign and lock entry</button>
+      <div class="hint">I confirm I was present and witnessed this work. Signing records the time, device and IP address, and locks the entry.</div>`;
+    updateCount($('#sComments'));
+  }
+  function sign(id){
+    const e = entries.find(x=>x.id===id);
+    const c = ($('#sComments').value||'').trim();
+    if(c.length < RULES.MIN_COMMENTS){ toast(`Comments must be at least ${RULES.MIN_COMMENTS} characters`); $('#sComments').focus(); return; }
+    if(!e.pages.length){ toast('The trainee must attach the handwritten page first'); return; }
+    e.status = 'signed'; e.comments = c; e.signed = TODAY+' 08:10'; e.signDays = days(e.date, TODAY);
+    toast(e.signDays > RULES.LATE_SIGN ? `Signed, and flagged as a late sign-off (${e.signDays} days)` : 'Signed and locked');
+    signView(id);
+  }
+
+  /* ---------- Assessor ---------- */
+  function assessorHome(){
+    const signed = entries.filter(e=>e.status==='signed');
+    const n = fn => entries.filter(fn).length;
+    const row = (l,v)=>`<div class="kv"><div class="k">${l}</div><div class="v"><strong>${v}</strong></div></div>`;
+    screen.innerHTML = `<h2>Record integrity</h2>
+      <div class="hint" style="margin-top:0;">What an assessor or training provider sees on the printed record, alongside the handwritten logbook.</div>
+      <div class="card" style="margin-top:10px;">
+        ${row('Entries', `${entries.length} (${signed.length} signed)`)}
+        ${row(`Logged late (over ${RULES.LATE_ENTRY} days)`, n(e=>e.lateDays>RULES.LATE_ENTRY))}
+        ${row(`Signed late (over ${RULES.LATE_SIGN} days)`, n(e=>e.signDays!=null && e.signDays>RULES.LATE_SIGN))}
+        ${row('Batch sign-offs', 0)}
+        ${row('Handwritten page attached', `${n(e=>e.pages.length)} of ${entries.length}`)}
+        ${row('With evidence photos', n(e=>e.evidence.length))}
+        ${row('Linked to app records', `${signed.filter(e=>e.linked.length).length} of ${signed.length} signed`)}
+      </div>
+      <div class="hint">Dates and times come from the server, not the trainee's phone. Flags are shown, never hidden.</div>
+      <a class="btn" style="text-align:center; text-decoration:none;" href="Vigil-Fire-sample-trainee-logbook.pdf" download>Download sample logbook (PDF)</a>
+      <a class="btn secondary" style="text-align:center; text-decoration:none;" href="sample-logbook.html" target="_blank" rel="noopener">View printable record</a>
+      <div class="hint">The sample PDF is a fixed example with 3 entries. Entries you add or sign in this demo appear in the summary above but not in the PDF.</div>`;
+  }
+
+  /* ---------- Wiring ---------- */
+  const SUB = { trainee:'Trainee · Thabo Example', tech:'Technician · '+TECH.name, assessor:'Assessor view' };
+  function setRole(r){
+    if(role==='trainee') readDraft();
+    role = r;
+    document.querySelectorAll('.roles button').forEach(b=>b.setAttribute('aria-selected', String(b.dataset.role===r)));
+    $('#roleSub').textContent = SUB[r];
+    ({ trainee:traineeHome, tech:techHome, assessor:assessorHome })[r]();
+    screen.scrollTop = 0;
+  }
+  document.querySelector('.roles').addEventListener('click', ev=>{ const b = ev.target.closest('button[data-role]'); if(b) setRole(b.dataset.role); });
+  screen.addEventListener('input', ev=>{ if(ev.target.dataset && ev.target.dataset.min!=null) updateCount(ev.target); });
+  screen.addEventListener('click', ev=>{
+    const el = ev.target.closest('[data-act]'); if(!el) return;
+    const id = el.dataset.id;
+    switch(el.dataset.act){
+      case 'tHome': readDraft(); traineeHome(); break;
+      case 'tView': traineeView(id); break;
+      case 'newEntry': newEntry(); break;
+      case 'addPage': readDraft(); draft.pages++; newEntry(); toast('Page photo added (sample)'); break;
+      case 'addEvidence': readDraft(); draft.evidence++; newEntry(); toast('Evidence photo added (sample)'); break;
+      case 'saveEntry': saveEntry(); break;
+      case 'sHome': techHome(); break;
+      case 'sView': signView(id); break;
+      case 'sign': sign(id); break;
+    }
+    if(el.dataset.act!=='addPage' && el.dataset.act!=='addEvidence') screen.scrollTop = 0;
+  });
+  setRole('trainee');
+})();
+</script>
+</body>
+</html>
