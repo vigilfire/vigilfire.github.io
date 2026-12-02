@@ -29,13 +29,13 @@ Search `index.html` for `TODO` and `{{ }}`:
 
 | Placeholder | What to set |
 |---|---|
-| `https://app.vigilfire.co.za` | Done — "Log in" links point at `https://vigilfire.github.io/app/` |
+| App link | Done — "Log in" links point at `https://vigilfire.co.za/app/` |
 | _(contact details)_ | Done — email `vigilfire1@gmail.com`, phone/WhatsApp `063 399 4805` |
 | `{{FORM_ID}}` | Done — the contact form posts to Formspree form `xwlklgvw`. Swap the id in the `<form action>` to change it, **or** switch to Netlify Forms — see the comment above the `<form>` |
 | footer entity line | Deferred — company not yet registered; once "Vigil Fire (Pty) Ltd" is registered, uncomment the line in the footer |
 | `screens/*.png` | Done — four generated screenshots wired into `index.html` (see Structure note above) |
 | `og-image.png` | Done — 1200×630 branded card |
-| `<link rel="canonical">` / `og:url` / `og:image`, `robots.txt`, `sitemap.xml` | Currently `https://vigilfire.github.io/`, because `vigilfire.co.za` isn't registered yet. Once the domain is live and set as this repo's Pages custom domain, switch all five back to `https://vigilfire.co.za/` |
+| `<link rel="canonical">` / `og:url` / `og:image`, `robots.txt`, `sitemap.xml` | Done — all `https://vigilfire.co.za/` (the `CNAME` file sets this repo's Pages custom domain) |
 
 _Standards naming: the site consistently uses **SANS 1475-1** (not bare "SANS 1475")._
 
@@ -63,7 +63,8 @@ to `/` (root). Add the custom domain in the dashboard.
 
 | | Where |
 |---|---|
-| Marketing site (this repo) | `vigilfire.co.za` |
-| The app (`vigilfire/app` repo) | `https://vigilfire.github.io/app/` (GitHub Pages) |
+| Marketing site (this repo) | `https://vigilfire.co.za/` |
+| The app (`vigilfire/app` repo) | `https://vigilfire.co.za/app/` — a project site under this account, so it inherits this repo's custom domain automatically (no CNAME of its own) |
+| Sales demo (no login) | `https://vigilfire.co.za/app/?demo` |
 
-The "Log in" links in this site point at the app's GitHub Pages URL.
+DNS at domains.co.za: four `A` records for `@` → `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`, and `www` as a `CNAME` → `vigilfire.github.io`. `vigilfire.co.za` is also on Firebase Auth's authorized domains.
